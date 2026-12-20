@@ -9,11 +9,11 @@ size = Vector2(155, 133)
 [node name="Node2D" type="Node2D" unique_id=1312088905]
 
 [node name="Player" parent="." unique_id=400093909 instance=ExtResource("1_0wfyh")]
-position = Vector2(288, 90.999985)
+position = Vector2(620, 167)
 scale = Vector2(3, 3)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=751362190]
-position = Vector2(288, 121)
+position = Vector2(623, 210)
 
 [node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1493104714]
 position = Vector2(0, 84)
