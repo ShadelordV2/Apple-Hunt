@@ -11,7 +11,7 @@ func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-	else:
+	elif is_on_floor() or is_on_wall_only():
 		_double_jump_available = true
 
 	# Handle jump.
@@ -41,5 +41,9 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.play("idle")
 	if velocity.y > 0:
 		animated_sprite_2d.play("falling")
+	if is_on_wall_only():
+		_double_jump_available = true
+		animated_sprite_2d.play("wall_jumping")
+		velocity.y = velocity.y / 1.5
 
 	move_and_slide()
