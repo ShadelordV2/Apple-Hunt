@@ -1,4 +1,5 @@
 extends CharacterBody2D
+@export var audio_stream_player_2d: AudioStreamPlayer2D
 @export var animated_sprite_2d: AnimatedSprite2D
 var _double_jump_available = true
 
@@ -17,9 +18,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 		animated_sprite_2d.play("jumping")
+		audio_stream_player_2d.play()
 	elif Input.is_action_just_pressed("jump") and not is_on_floor() and _double_jump_available == true:
 		velocity.y = JUMP_VELOCITY
 		animated_sprite_2d.play("double_jumping")
+		audio_stream_player_2d.play()
 		_double_jump_available = false
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.

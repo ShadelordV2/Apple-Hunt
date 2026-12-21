@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bbvpx1la1yfsv" path="res://assets/images/Pink Man/Fall (32x32).png" id="3_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://drf2sigel8ne" path="res://assets/images/Pink Man/Jump (32x32).png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://xeqosod8wgqh" path="res://assets/images/Pink Man/Run (32x32).png" id="5_ur7pv"]
+[ext_resource type="AudioStream" uid="uid://c4pq5yrtn7k2u" path="res://assets/sounds/sfx/jump.wav" id="8_smehm"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md1ol"]
 atlas = ExtResource("2_smehm")
@@ -310,8 +311,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
 size = Vector2(21, 25)
 
-[node name="Player" type="CharacterBody2D" unique_id=400093909 node_paths=PackedStringArray("animated_sprite_2d")]
+[node name="Player" type="CharacterBody2D" unique_id=400093909 node_paths=PackedStringArray("audio_stream_player_2d", "animated_sprite_2d")]
 script = ExtResource("1_tuyoq")
+audio_stream_player_2d = NodePath("AudioStreamPlayer2D")
 animated_sprite_2d = NodePath("AnimatedSprite2D")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=30516289]
@@ -323,3 +325,7 @@ autoplay = "idle"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=320592478]
 position = Vector2(0.5, 3.5)
 shape = SubResource("RectangleShape2D_487ah")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=805176095]
+stream = ExtResource("8_smehm")
+pitch_scale = 0.92
