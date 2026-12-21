@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://drf2sigel8ne" path="res://assets/images/Pink Man/Jump (32x32).png" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://xeqosod8wgqh" path="res://assets/images/Pink Man/Run (32x32).png" id="5_ur7pv"]
 [ext_resource type="AudioStream" uid="uid://c4pq5yrtn7k2u" path="res://assets/sounds/sfx/jump.wav" id="8_smehm"]
+[ext_resource type="Texture2D" uid="uid://donus00d0yefc" path="res://assets/images/Pink Man/Wall Jump (32x32).png" id="8_ur7pv"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_md1ol"]
 atlas = ExtResource("2_smehm")
@@ -161,6 +162,26 @@ region = Rect2(320, 0, 32, 32)
 atlas = ExtResource("5_ur7pv")
 region = Rect2(352, 0, 32, 32)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_cs1tg"]
+atlas = ExtResource("8_ur7pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dvfe"]
+atlas = ExtResource("8_ur7pv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_giy8y"]
+atlas = ExtResource("8_ur7pv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fdfoy"]
+atlas = ExtResource("8_ur7pv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hhpqf"]
+atlas = ExtResource("8_ur7pv")
+region = Rect2(128, 0, 32, 32)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_jej6c"]
 animations = [{
 "frames": [{
@@ -306,6 +327,26 @@ animations = [{
 "loop": 1,
 "name": &"running",
 "speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cs1tg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2dvfe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_giy8y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fdfoy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hhpqf")
+}],
+"loop": 1,
+"name": &"wall_jumping",
+"speed": 20.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_487ah"]
@@ -319,8 +360,10 @@ animated_sprite_2d = NodePath("AnimatedSprite2D")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=30516289]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_jej6c")
-animation = &"double_jumping"
+animation = &"wall_jumping"
 autoplay = "idle"
+frame = 3
+frame_progress = 0.749952
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=320592478]
 position = Vector2(0.5, 3.5)
