@@ -44,6 +44,6 @@ func _physics_process(delta: float) -> void:
 	if is_on_wall_only():
 		_double_jump_available = true
 		animated_sprite_2d.play("wall_jumping")
-		velocity.y = velocity.y / 1.5
+		velocity.y = velocity.y / 1.2
 
 	move_and_slide()
